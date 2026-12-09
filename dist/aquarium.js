@@ -73,7 +73,6 @@ async function start() {
     return { root, time, effort, phase: index * 2.4 };
   });
 
-  const goldFish = tank.querySelector('.gold-fish');
   let elapsed = 0;
   let last = 0;
   const trail = [];
@@ -106,12 +105,6 @@ async function start() {
     const targetSpeed = cruise * Math.tanh((destination - following) / (cruise * 0.65));
     swimSpeed += (targetSpeed - swimSpeed) * (1 - Math.exp(-4 * dt));
     following += swimSpeed * dt;
-    if (!reduced.matches) {
-      const sway = 0.06 * innerWidth * Math.sin(following / innerHeight * Math.PI);
-      goldFish.style.transform = `translate(${sway}px, ${following - scrollY}px)`;
-    } else {
-      goldFish.style.removeProperty('transform');
-    }
     const exertion = Math.abs(swimSpeed) / cruise;
     extraBeats += exertion * dt * 0.75;
     last = now;

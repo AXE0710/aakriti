@@ -398,7 +398,6 @@ main > section[hidden] {display:none}
 #profile-form button {justify-self:start}
 
 .collection-heading,.account-heading {display:flex;align-items:center;justify-content:space-between;gap:24px}
-.collection-heading img {width:min(36%,360px);height:clamp(110px,16vw,210px);object-fit:contain}
 #account,#bag {max-width:1240px;width:100%}
 .account-heading {border-bottom:1px solid #badace55;margin-bottom:32px}
 .account-heading a,.account-sidebar a {display:flex;align-items:center;min-height:44px}
