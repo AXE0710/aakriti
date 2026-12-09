@@ -1,9 +1,184 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#032630"><title>Aakriti Aquatic · Fish Food</title><link rel="stylesheet" href="style.css"><script defer src="water.js"></script></head>
-<body id="surface">
-<div class="water" aria-hidden="true"></div>
-<div class="shoal" aria-hidden="true"><img class="far" src="assets/betta.webp" alt=""><img class="near" src="assets/betta.webp" alt=""></div>
-<header><a class="brand" href="#surface" aria-label="Aakriti Aquatic home">aakriti<span>AQUATIC</span></a><nav aria-label="Main navigation"><a href="#guide">Feeding guide <span aria-hidden="true">↘</span></a></nav></header>
-<main><section class="hero"><div class="copy"><p class="category">Aquarium fish food</p><h1>Life beneath<br><em>the surface.</em></h1><p class="intro">Discover the world of aquarium feeding with Aakriti Aquatic.</p><a class="button" href="#guide">Explore fish food <span aria-hidden="true">↓</span></a></div><div class="caption">Halfmoon betta <i>Betta splendens</i></div></section>
-<section id="guide"><div class="guide"><p class="category">Feeding guide</p><h2>Where does<br>your fish <em>feed?</em></h2><div class="entries"><details open><summary>At the surface</summary><p>Floating food stays near the waterline, where you can watch surface feeders take each bite.</p></details><details><summary>In midwater</summary><p>Slow-sinking food passes through the middle of the tank, giving midwater fish time to reach it.</p></details><details><summary>Along the bottom</summary><p>Sinking food reaches fish that forage on the substrate. Choose a food that matches the species’ diet.</p></details></div></div></section></main>
-<footer><span>Aakriti Aquatic</span><a href="#surface">Back to surface ↑</a></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#032630">
+    <title>Aakriti Aquatic · Fish Food</title>
+    <link rel="stylesheet" href="style.css?v=school-1">
+    <script defer src="water.js?v=school-2"></script>
+    <script type="module" src="aquarium.js?v=gold-follow"></script>
+    <link rel="stylesheet" href="shop.css?v=save-16">
+    <script defer src="shop.js?v=save-16"></script>
+  </head>
+  <body id="surface">
+    <div class="water" aria-hidden="true"></div>
+    <div class="shoal" aria-hidden="true">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="assets/small-fish-swim.webp">
+        <img class="gold-fish" src="assets/small-fish.webp" alt="">
+      </picture>
+      <img class="far" src="assets/betta.webp" alt="">
+      <img class="near" src="assets/betta.webp" alt="">
+    </div>
+    <div class="cursor-school" aria-hidden="true"></div>
+    <a class="skip-link" href="#shop">Skip to products</a>
+    <header>
+      <a class="brand" href="#surface" aria-label="Aakriti Aquatic home"><svg class="brand-lockup" viewBox="0 0 300 96" aria-hidden="true" focusable="false">
+        <defs>
+          <image id="brand-art" href="assets/aakriti-logo.jpg" width="602" height="581"/>
+          <filter id="brand-cutout" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 0 0 0 4.62"/>
+            <feComponentTransfer><feFuncR type="linear" slope=".85" intercept=".06"/><feFuncG type="linear" slope=".95" intercept=".12"/><feFuncB type="linear" slope=".95" intercept=".1"/></feComponentTransfer>
+          </filter>
+          <filter id="brand-lettering" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 .94  0 0 0 0 .99  0 0 0 0 .94  -1.22 0 0 0 1.13"/>
+          </filter>
+        </defs>
+        <svg x="0" y="0" width="100" height="96" viewBox="110 8 390 356"><use href="#brand-art" filter="url(#brand-cutout)"/></svg>
+        <clipPath id="brand-word"><path d="M22 394H497V335H580V518H22Z"/></clipPath>
+        <svg x="112" y="15" width="186" height="66" viewBox="22 335 558 183"><use href="#brand-art" clip-path="url(#brand-word)" filter="url(#brand-lettering)"/></svg>
+      </svg></a>
+      <nav aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#guide">Guide</a>
+        <a href="#support">Help</a>
+        <a id="open-account" href="#/account">Account</a>
+        <a id="open-cart" href="#/bag">Bag (<b id="bag-count">0</b>)</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="copy">
+          <p class="category">Aquarium fish food</p>
+          <h1>Life beneath<br><em>the surface.</em></h1>
+          <p class="intro">Discover the world of aquarium feeding with Aakriti Aquatic.</p>
+          <a class="button" href="#shop">Shop fish food</a>
+        </div>
+        <div class="caption">Halfmoon betta <i>Betta splendens</i></div>
+      </section>
+      <section id="shop" class="shop">
+        <div class="shop-inner">
+          <div class="collection-heading">
+            <div><p class="category">The collection</p>
+          <h2>Shop fish food</h2>
+            <p>Explore daily food for freshwater ornamental fish.</p></div>
+            <img src="assets/betta.webp" alt="" loading="lazy">
+          </div>
+          <div id="filters" aria-label="Filter products"></div>
+          <div class="catalog-controls" aria-label="Find fish food">
+            <label class="catalog-search">Search products
+              <input id="catalog-search" type="search" placeholder="Try pellets or wafers" autocomplete="off">
+            </label>
+            <label>Price
+              <select id="price-band"><option value="">All prices</option></select>
+            </label>
+            <label>Sort by
+              <select id="sort-products">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+          <div class="results-bar"><p id="result-count" role="status"></p><button id="clear-filters" class="text-action" type="button" hidden>Clear filters</button></div>
+          <div id="products"></div>
+          <p class="fine">Price shown in INR. Checkout, coupons and delivery are previews only.</p>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+      <section id="guide">
+        <div class="guide">
+          <p class="category">Feeding guide</p>
+          <h2>Where does<br>your fish <em>feed?</em></h2>
+          <div class="entries">
+            <details open><summary>At the surface</summary><p>Floating food stays near the waterline, where you can watch surface feeders take each bite.</p></details>
+            <details><summary>In midwater</summary><p>Slow-sinking food passes through the middle of the tank, giving midwater fish time to reach it.</p></details>
+            <details><summary>Along the bottom</summary><p>Sinking food reaches fish that forage on the substrate. Choose a food that matches the species’ diet.</p></details>
+          </div>
+        </div>
+      </section>
+      <section class="care">
+        <div class="shop-inner">
+          <p class="category">Food care</p>
+          <h2>After opening</h2>
+          <div class="care-grid">
+            <article><h3>Keep the scoop dry</h3><p>Use a clean, dry scoop and close the pack after feeding to keep moisture out.</p></article>
+            <article><h3>Keep the label</h3><p>Keep the original pack so you can check the ingredients, feeding directions and best-before date.</p></article>
+            <article><h3>Watch the tank</h3><p>Observe where food lands and which fish reach it. Remove leftovers and follow the portion guidance on the pack.</p></article>
+          </div>
+        </div>
+      </section>
+      <section id="support" class="support">
+        <div class="shop-inner">
+          <p class="category">A little more help</p>
+          <h2>Good to know</h2>
+          <div class="support-grid">
+            <section aria-labelledby="faq-title">
+              <h3 id="faq-title">Frequently asked questions</h3>
+              <details><summary>How do I choose a food?</summary><p>Match the food format and ingredients to your fish species and where they feed. Check the original product label for feeding directions.</p></details>
+              <details><summary>Are prices and delivery live?</summary><p>No. This is a storefront preview. Prices, coupon codes and delivery estimates are examples, not live ERP or carrier data.</p></details>
+              <details><summary>Will checkout take payment?</summary><p>No. The demo can save a sample order locally but does not process a payment or arrange delivery.</p></details>
+            </section>
+            <section aria-labelledby="policy-title">
+              <h3 id="policy-title">Store information</h3>
+              <details><summary>Privacy in this preview</summary><p>Demo profile, saved products, reviews and order history stay in this browser. Saving a sample order sends its recipient and address to this site's local preview server. Do not enter real personal or payment information.</p></details>
+              <details><summary>Orders and returns</summary><p>This preview does not accept real orders. Cancellation and tracking controls demonstrate the intended experience only; contact the store for actual order or return support.</p></details>
+              <details><summary>Terms of use</summary><p>Product details and prices are sample content. Confirm product suitability and follow the manufacturer's label before feeding.</p></details>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="product-page" hidden aria-labelledby="detail-title">
+        <a href="#shop">Back to shop</a>
+        <div class="detail-layout">
+          <img id="detail-photo" alt="">
+          <div><p id="detail-category" class="category"></p>
+            <h1 id="detail-title" tabindex="-1"></h1>
+            <p id="detail-description"></p>
+            <a class="text-action" id="detail-reviews">Reviews</a>
+            <form id="detail-form">
+              <fieldset class="pack-options"><legend>Choose your size</legend><div id="detail-sizes"></div></fieldset>
+              <div class="quantity-field">
+                <label for="product-quantity">Quantity</label>
+                <div class="quantity-stepper">
+                  <button type="button" id="quantity-less" aria-label="Decrease quantity">−</button>
+                  <input id="product-quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric" required>
+                  <button type="button" id="quantity-more" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <p id="detail-price"></p>
+              <button class="buy" type="submit">Add to bag</button>
+              <button class="text-action" id="detail-checkout" type="submit">Add &amp; checkout</button>
+              <p role="status" id="detail-status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="store-page" id="bag" aria-labelledby="bag-title" hidden>
+        <a href="#shop">Back to shop</a>
+        <h1 id="bag-title" tabindex="-1">Your bag</h1>
+        <div id="bag-body"></div>
+      </section>
+      <section class="store-page" id="account" aria-labelledby="account-title" hidden>
+        <div class="account-heading"><h1 id="account-title" tabindex="-1">My account</h1><a href="#shop">Continue shopping</a></div>
+        <div class="account-layout">
+          <aside class="account-sidebar">
+            <strong id="account-identity"></strong>
+            <nav aria-label="Account sections">
+              <a href="#/account">Account overview</a>
+              <a href="#/account/orders">My orders</a>
+            </nav>
+          </aside>
+          <div id="account-body"></div>
+        </div>
+      </section>
+      <section class="store-page" id="reviews" aria-labelledby="reviews-title" hidden>
+        <a href="#shop">Back to shop</a>
+        <h1 id="reviews-title" tabindex="-1">Product reviews</h1>
+        <div id="reviews-body"></div>
+      </section>
+    </main>
+    <footer><span>Aakriti Aquatic · Demo storefront</span><a href="#surface">Back to surface</a></footer>
+  </body>
+</html>
