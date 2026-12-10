@@ -374,6 +374,7 @@ main > section[hidden] {display:none}
 .detail-layout {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;margin-top:28px}
 #detail-photo {width:100%;height:clamp(240px,38vw,480px);object-fit:contain;background:white;border-radius:16px;padding:24px}
 #detail-title {font-size:clamp(38px,5vw,72px);margin:20px 0}
+.store-page h1:focus,#product-page h1:focus {outline:none;border:0;box-shadow:none}
 #detail-description {line-height:1.6}
 #detail-form .pack-options label {position:relative;display:inline-flex;margin-right:8px}
 .quantity-field {display:grid;justify-items:start;gap:8px;margin:20px 0}
