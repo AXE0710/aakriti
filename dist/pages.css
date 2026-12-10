@@ -40,6 +40,21 @@
 .store-welcome .page-lede { max-width:560px; }
 .store-welcome .page-actions { margin-top:18px; }
 .store-welcome.page-intro { padding-top:clamp(38px,6vh,70px); }
+.home-collection-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.home-collection-heading h2 { margin-bottom:0; }
+.home-collection-heading>p { max-width:390px; margin:0 0 5px; color:#d1e8e1; font-size:15px; line-height:1.7; }
+#home-products { display:flex; align-items:stretch; flex-wrap:wrap; gap:20px; margin-top:28px; }
+#home-products .home-product { display:flex; flex:0 1 350px; flex-direction:column; min-width:0; cursor:default; }
+#home-products .home-product .art { flex:none; width:100%; height:210px; margin:0 0 16px; }
+#home-products .home-product .product-photo { border-radius:12px; }
+#home-products .home-product .fine { margin:0; color:#c4e3db; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+#home-products .home-product h3 { margin:10px 0 8px; }
+#home-products .home-product-title { color:inherit; font:inherit; text-decoration:none; }
+#home-products .home-product-title:hover { text-decoration:underline; text-underline-offset:4px; }
+#home-products .home-product-copy>p:not(.fine) { margin:0; color:#d1e8e1; font-size:14px; line-height:1.6; }
+#home-products .card-meta { padding-top:12px; border-top:1px solid #c4fff133; }
+#home-products .home-product-link { display:inline-flex; align-items:center; min-height:44px; color:#ffd2a9; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.home-products-status { color:#d1e8e1; }
 .shop { scroll-margin-top:22px; }
 .page-main details { max-width:800px; }
 .page-main details p { max-width:680px; }
@@ -50,5 +65,7 @@
   .page-intro { padding-top:38px; }
   .page-grid { grid-template-columns:1fr; }
   .page-panel { padding:20px; }
+  #home-products .home-product { flex-basis:100%; }
+  #home-products .home-product .art { height:180px; }
   .page-footer { align-items:flex-start; flex-direction:column; }
 }
