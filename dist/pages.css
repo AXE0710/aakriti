@@ -61,17 +61,24 @@
 .page-main details { max-width:800px; }
 .page-main details p { max-width:680px; }
 @media(max-width:760px) {
-  .site-header { justify-content:center; gap:10px 16px; padding-block:12px; }
-  .site-brand { width:82px; height:82px; margin-inline:auto; }
-  .site-nav { flex:1 1 100%; justify-content:center; gap:4px; }
-  .site-nav a { font-size:12px; }
-  .site-nav #open-account,.site-nav #open-cart { padding-inline:9px; }
+  .site-header { justify-content:space-between; gap:8px 12px; padding-block:8px; }
+  .site-brand { width:72px; height:72px; margin:0; }
+  .site-nav { flex:1 1 320px; justify-content:flex-end; gap:2px; }
+  .site-nav a { min-height:38px; padding-inline:7px; font-size:11px; }
+  .site-nav #open-account,.site-nav #open-cart { padding-inline:7px; }
   .page-intro { padding-top:38px; }
   .page-grid { grid-template-columns:1fr; }
   .page-panel { padding:20px; }
   #home-products .home-product { flex-basis:100%; }
   #home-products .home-product .art { height:180px; }
   .page-footer { align-items:flex-start; flex-direction:column; }
+}
+@media(max-width:480px) {
+  .site-header { justify-content:center; gap:10px 12px; padding-block:12px; }
+  .site-brand { width:78px; height:78px; margin-inline:auto; }
+  .site-nav { flex:1 1 100%; justify-content:center; gap:2px; }
+  .site-nav a { min-height:38px; padding-inline:8px; font-size:12px; }
+  .site-nav #open-account,.site-nav #open-cart { padding-inline:8px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .site-nav a,.site-brand,.page-actions .quiet-link,.page-panel a,.footer-links a,#home-products .home-product { transition:none; }
