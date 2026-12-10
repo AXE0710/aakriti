@@ -235,18 +235,18 @@ header nav button:hover,#filters button:hover,.buy:hover,.store-page button:not(
 .catalog-controls input::placeholder,.bag-coupon input::placeholder,.shipping-estimate input::placeholder {color:#496d68}
 .product-actions {display:flex;align-items:center;gap:14px;margin:6px 0 12px}
 .text-action {
-  min-height:36px;
-  padding:6px 0;
-  border:0;
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid #c4fff13b;
+  border-radius:999px;
   color:#d5fff0;
-  background:transparent;
+  background:#c7fff00b;
   font:inherit;
   font-size:13px;
-  text-decoration:underline;
-  text-underline-offset:3px;
   cursor:pointer;
+  transition:color 160ms ease,background 160ms ease,border-color 160ms ease,transform 160ms ease;
 }
-.text-action:hover {color:#ffe0b8}
+.text-action:hover {color:#ffe0b8;border-color:#ffd2a980;background:#ffd2a914;transform:translateY(-1px)}
 .text-action[aria-pressed=true] {color:#ffd2a9}
 button:disabled {opacity:.52;filter:saturate(.55);box-shadow:none;cursor:not-allowed;transform:none}
 .product .product-rating {margin-top:auto;padding-top:10px;color:#ffe0b8!important;font-size:13px}
@@ -368,7 +368,7 @@ button:disabled {opacity:.52;filter:saturate(.55);box-shadow:none;cursor:not-all
 
 .product {cursor:pointer}
 .product .detail-trigger {padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.product:hover .detail-trigger {text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+.product:hover .detail-trigger {color:#ffd2a9;text-decoration:none}
 main > section[hidden] {display:none}
 #product-page {max-width:1200px;margin:auto;padding:36px 6vw 80px}
 .detail-layout {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;margin-top:28px}
