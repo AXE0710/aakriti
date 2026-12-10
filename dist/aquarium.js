@@ -79,7 +79,7 @@ async function start() {
   });
 
   const schoolAsset = await schoolAssetRequest;
-  const cursorSchool = schoolAsset ? Array.from({ length: 6 }, (_, index) => {
+  const cursorSchool = schoolAsset ? Array.from({ length: 25 }, (_, index) => {
     const root = new Group();
     const model = schoolAsset.scene.clone(true);
     model.position.y = -0.393;
@@ -101,9 +101,25 @@ async function start() {
         );
       };
     });
-    root.visible = false;
+    root.visible = true;
     scene.add(root);
-    return { root, time, phase: index * 1.13, positioned: false };
+    return {
+      root,
+      time,
+      phase: index * 1.13,
+      positioned: false,
+      x: innerWidth * (0.04 + Math.random() * 0.92),
+      y: innerHeight * (0.12 + Math.random() * 0.74),
+      vx: (Math.random() - 0.5) * 38,
+      vy: (Math.random() - 0.5) * 38,
+      wanderAngle: Math.random() * Math.PI * 2,
+      wanderSpeed: 22 + Math.random() * 38,
+      turnAt: performance.now() + 500 + Math.random() * 2600,
+      cursorAngle: Math.random() * Math.PI * 2,
+      cursorRadius: 38 + Math.random() * 150,
+      depth: -0.24 - Math.random() * 0.62,
+      size: 0.039 + Math.random() * 0.023
+    };
   }) : [];
 
   let elapsed = 0;
@@ -114,22 +130,11 @@ async function start() {
   let swimSpeed = 0;
   let extraBeats = 0;
   let previousScroll = 0;
-  const cursor = { x: 0, y: 0, lastX: 0, lastY: 0, heading: 0, active: false };
+  const cursor = { x: 0, y: 0, active: false };
   let cursorHideTimer;
   function rememberPointer(event) {
-    const x = event.clientX;
-    const y = event.clientY;
-    const dx = x - cursor.lastX;
-    const dy = y - cursor.lastY;
-    if (cursor.active && Math.hypot(dx, dy) > 1.5) cursor.heading = Math.atan2(dy, dx);
-    if (!cursor.active) {
-      cursor.heading = 0;
-      cursorSchool.forEach(schoolFish => { schoolFish.positioned = false; });
-    }
-    cursor.x = x;
-    cursor.y = y;
-    cursor.lastX = x;
-    cursor.lastY = y;
+    cursor.x = event.clientX;
+    cursor.y = event.clientY;
     cursor.active = true;
     clearTimeout(cursorHideTimer);
     if (event.pointerType === 'touch') cursorHideTimer = setTimeout(hideCursor, 2200);
@@ -137,10 +142,6 @@ async function start() {
   }
   function hideCursor() {
     cursor.active = false;
-    cursorSchool.forEach(schoolFish => {
-      schoolFish.root.visible = false;
-      schoolFish.positioned = false;
-    });
     if (reduced.matches) render(performance.now());
   }
   function rememberScroll() {
@@ -211,23 +212,45 @@ async function start() {
     });
     cursorSchool.forEach((schoolFish, index) => {
       const { root, time, phase } = schoolFish;
-      if (!cursor.active) {
-        root.visible = false;
-        schoolFish.positioned = false;
-        return;
+      if (!reduced.matches && now >= schoolFish.turnAt) {
+        schoolFish.wanderAngle += (Math.random() - 0.5) * 2.7;
+        schoolFish.wanderSpeed = 22 + Math.random() * 38;
+        schoolFish.turnAt = now + 900 + Math.random() * 3300;
       }
-      const row = Math.floor(index / 2);
-      const side = index % 2 ? 1 : -1;
-      const directionX = Math.cos(cursor.heading);
-      const directionY = Math.sin(cursor.heading);
-      const behind = 20 + row * 19;
-      const spread = side * (8 + row * 3);
-      const targetX = cursor.x - directionX * behind - directionY * spread;
-      const targetY = cursor.y - directionY * behind + directionX * spread;
-      const depth = -0.34 - (index % 3) * 0.025;
+      const orbitAngle = schoolFish.cursorAngle + elapsed * 0.23;
+      const targetX = cursor.x + Math.cos(orbitAngle) * schoolFish.cursorRadius;
+      const targetY = cursor.y + Math.sin(orbitAngle) * schoolFish.cursorRadius * 0.62;
+      let desiredX = Math.cos(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
+      let desiredY = Math.sin(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
+      if (cursor.active) {
+        const dx = targetX - schoolFish.x;
+        const dy = targetY - schoolFish.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(1, distance / 230);
+        desiredX += dx / distance * schoolFish.wanderSpeed * 1.25 * pull;
+        desiredY += dy / distance * schoolFish.wanderSpeed * 1.25 * pull;
+      }
+      if (!reduced.matches) {
+        const edge = 38;
+        if (schoolFish.x < edge) desiredX += 44;
+        if (schoolFish.x > innerWidth - edge) desiredX -= 44;
+        if (schoolFish.y < edge) desiredY += 38;
+        if (schoolFish.y > innerHeight - edge) desiredY -= 38;
+        const turn = 1 - Math.exp(-1.6 * dt);
+        schoolFish.vx += (desiredX - schoolFish.vx) * turn;
+        schoolFish.vy += (desiredY - schoolFish.vy) * turn;
+        schoolFish.x += schoolFish.vx * dt;
+        schoolFish.y += schoolFish.vy * dt;
+        schoolFish.x = Math.max(14, Math.min(innerWidth - 14, schoolFish.x));
+        schoolFish.y = Math.max(18, Math.min(innerHeight - 18, schoolFish.y));
+      } else if (cursor.active) {
+        schoolFish.x = targetX;
+        schoolFish.y = targetY;
+      }
+      const depth = schoolFish.depth;
       const perspective = (camera.position.z - depth) / camera.position.z;
-      const worldX = (targetX / innerWidth * 2 - 1) * halfWidth * perspective;
-      const worldY = (1 - targetY / innerHeight * 2) * halfHeight * perspective;
+      const worldX = (schoolFish.x / innerWidth * 2 - 1) * halfWidth * perspective;
+      const worldY = (1 - schoolFish.y / innerHeight * 2) * halfHeight * perspective;
       if (!schoolFish.positioned) {
         root.position.set(worldX, worldY, depth);
         schoolFish.positioned = true;
@@ -239,8 +262,8 @@ async function start() {
       }
       const tailSway = reduced.matches ? 0 : 0.025 * Math.sin(elapsed * 4 + phase);
       root.rotation.order = 'YXZ';
-      root.rotation.set(0, 0, cursor.heading + tailSway);
-      root.scale.setScalar(0.055 + (index % 3) * 0.004);
+      root.rotation.set(0, 0, Math.atan2(schoolFish.vy, schoolFish.vx) + tailSway);
+      root.scale.setScalar(schoolFish.size);
       root.visible = true;
       time.value = elapsed * 1.6 + phase;
     });
