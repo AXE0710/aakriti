@@ -115,8 +115,6 @@ async function start() {
       wanderAngle: Math.random() * Math.PI * 2,
       wanderSpeed: 22 + Math.random() * 38,
       turnAt: performance.now() + 500 + Math.random() * 2600,
-      followBack: 20 + Math.floor(index / 5) * 26 + Math.random() * 9,
-      followSide: (index % 5 - 2) * 26 + (Math.random() - 0.5) * 10,
       depth: -0.24 - Math.random() * 0.62,
       size: 0.039 + Math.random() * 0.023
     };
@@ -130,18 +128,11 @@ async function start() {
   let swimSpeed = 0;
   let extraBeats = 0;
   let previousScroll = 0;
-  const cursor = { x: 0, y: 0, lastX: 0, lastY: 0, heading: 0, active: false };
+  const cursor = { x: 0, y: 0, active: false };
   let cursorHideTimer;
   function rememberPointer(event) {
-    const x = event.clientX;
-    const y = event.clientY;
-    if (cursor.active && Math.hypot(x - cursor.lastX, y - cursor.lastY) > 1.5) {
-      cursor.heading = Math.atan2(y - cursor.lastY, x - cursor.lastX);
-    } else if (!cursor.active) {
-      cursor.heading = 0;
-    }
-    cursor.x = cursor.lastX = x;
-    cursor.y = cursor.lastY = y;
+    cursor.x = event.clientX;
+    cursor.y = event.clientY;
     cursor.active = true;
     clearTimeout(cursorHideTimer);
     if (event.pointerType === 'touch') cursorHideTimer = setTimeout(hideCursor, 2200);
@@ -224,41 +215,32 @@ async function start() {
         schoolFish.wanderSpeed = 22 + Math.random() * 38;
         schoolFish.turnAt = now + 900 + Math.random() * 3300;
       }
+      let desiredX = Math.cos(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
+      let desiredY = Math.sin(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
       if (cursor.active) {
-        const forwardX = Math.cos(cursor.heading);
-        const forwardY = Math.sin(cursor.heading);
-        const wiggle = elapsed * (1.2 + schoolFish.size * 5) + phase;
-        const targetX = cursor.x - forwardX * schoolFish.followBack - forwardY * schoolFish.followSide
-          + Math.sin(wiggle) * 4 + Math.cos(schoolFish.wanderAngle) * 6;
-        const targetY = cursor.y - forwardY * schoolFish.followBack + forwardX * schoolFish.followSide
-          + Math.cos(wiggle * 1.13) * 4 + Math.sin(schoolFish.wanderAngle) * 6;
-        const oldX = schoolFish.x;
-        const oldY = schoolFish.y;
-        const follow = reduced.matches ? 1 : 1 - Math.exp(-10 * dt);
-        schoolFish.x += (targetX - schoolFish.x) * follow;
-        schoolFish.y += (targetY - schoolFish.y) * follow;
-        if (dt > 0) {
-          schoolFish.vx = (schoolFish.x - oldX) / dt;
-          schoolFish.vy = (schoolFish.y - oldY) / dt;
-        }
-      } else if (!reduced.matches) {
-        const desiredX = Math.cos(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
-        const desiredY = Math.sin(schoolFish.wanderAngle) * schoolFish.wanderSpeed;
-        const edge = 38;
-        let steerX = desiredX;
-        let steerY = desiredY;
-        if (schoolFish.x < edge) steerX += 44;
-        if (schoolFish.x > innerWidth - edge) steerX -= 44;
-        if (schoolFish.y < edge) steerY += 38;
-        if (schoolFish.y > innerHeight - edge) steerY -= 38;
-        const turn = 1 - Math.exp(-1.6 * dt);
-        schoolFish.vx += (steerX - schoolFish.vx) * turn;
-        schoolFish.vy += (steerY - schoolFish.vy) * turn;
-        schoolFish.x += schoolFish.vx * dt;
-        schoolFish.y += schoolFish.vy * dt;
-        schoolFish.x = Math.max(14, Math.min(innerWidth - 14, schoolFish.x));
-        schoolFish.y = Math.max(18, Math.min(innerHeight - 18, schoolFish.y));
+        const dx = cursor.x - schoolFish.x;
+        const dy = cursor.y - schoolFish.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(420, Math.max(0, (distance - 82) * 2.1));
+        const orbit = 20 + Math.sin(elapsed * 1.7 + phase) * 8;
+        const direction = index % 2 ? 1 : -1;
+        desiredX += dx / distance * pull - dy / distance * orbit * direction;
+        desiredY += dy / distance * pull + dx / distance * orbit * direction;
       }
+      const edge = 38;
+      let steerX = desiredX;
+      let steerY = desiredY;
+      if (schoolFish.x < edge) steerX += 44;
+      if (schoolFish.x > innerWidth - edge) steerX -= 44;
+      if (schoolFish.y < edge) steerY += 38;
+      if (schoolFish.y > innerHeight - edge) steerY -= 38;
+      const turn = 1 - Math.exp(-1.6 * dt);
+      schoolFish.vx += (steerX - schoolFish.vx) * turn;
+      schoolFish.vy += (steerY - schoolFish.vy) * turn;
+      schoolFish.x += schoolFish.vx * dt;
+      schoolFish.y += schoolFish.vy * dt;
+      schoolFish.x = Math.max(14, Math.min(innerWidth - 14, schoolFish.x));
+      schoolFish.y = Math.max(18, Math.min(innerHeight - 18, schoolFish.y));
       const depth = schoolFish.depth;
       const perspective = (camera.position.z - depth) / camera.position.z;
       const worldX = (schoolFish.x / innerWidth * 2 - 1) * halfWidth * perspective;
@@ -275,7 +257,7 @@ async function start() {
       const tailSway = reduced.matches ? 0 : 0.025 * Math.sin(elapsed * 4 + phase);
       const heading = Math.hypot(schoolFish.vx, schoolFish.vy) > 5
         ? Math.atan2(schoolFish.vy, schoolFish.vx)
-        : cursor.active ? cursor.heading : schoolFish.wanderAngle;
+        : schoolFish.wanderAngle;
       root.rotation.order = 'YXZ';
       root.rotation.set(0, 0, heading + tailSway);
       root.scale.setScalar(schoolFish.size);
