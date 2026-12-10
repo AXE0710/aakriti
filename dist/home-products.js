@@ -5,8 +5,10 @@ function homeProductCard(product) {
   const pack = Object.keys(product.packs)[0];
   const price = product.packs[pack];
   const href = '/shop.html#/product/' + encodeURIComponent(product.id);
-  const card = document.createElement('article');
+  const card = document.createElement('a');
   card.className = 'product home-product';
+  card.href = href;
+  card.setAttribute('aria-label', 'View ' + product.name);
 
   const art = document.createElement('div');
   art.className = 'art';
@@ -24,11 +26,8 @@ function homeProductCard(product) {
   detail.className = 'fine';
   detail.textContent = [product.zone, product.form].filter(Boolean).join(' · ');
   const heading = document.createElement('h3');
-  const title = document.createElement('a');
-  title.className = 'home-product-title';
-  title.href = href;
-  title.textContent = product.name;
-  heading.append(title);
+  heading.className = 'home-product-title';
+  heading.textContent = product.name;
   const description = document.createElement('p');
   description.textContent = product.description;
   copy.append(detail, heading, description);
@@ -38,9 +37,8 @@ function homeProductCard(product) {
   meta.className = 'card-meta';
   const priceLabel = document.createElement('span');
   priceLabel.textContent = pack + ' · ' + formatHomePrice(price);
-  const shopLink = document.createElement('a');
+  const shopLink = document.createElement('span');
   shopLink.className = 'home-product-link';
-  shopLink.href = href;
   shopLink.textContent = 'View product ↗';
   meta.append(priceLabel, shopLink);
   card.append(meta);
