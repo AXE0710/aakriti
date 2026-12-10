@@ -2,66 +2,63 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#042d3b">
-    <meta name="description" content="This page drifted off course. Find your way back to Aakriti Aquatic.">
-    <title>Lost in the current · Aakriti Aquatic</title>
-    <link rel="stylesheet" href="/404.css?v=1">
-    <script defer src="/404.js?v=1"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#032c38">
+    <meta name="description" content="Lost beneath the surface? Play Reef Rescue and find your way back to Aakriti Aquatic.">
+    <title>Reef Rescue 404 · Aakriti Aquatic</title>
+    <link rel="stylesheet" href="/404.css?v=reef-game-2">
+    <script defer src="/404.js?v=reef-game-2"></script>
   </head>
   <body>
-    <div class="waterlight" aria-hidden="true"></div>
-    <div class="bubble-drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="page-shell">
-      <header class="topbar">
+    <canvas id="reefCanvas" tabindex="0" aria-label="Reef Rescue game. Move to aim and click to shoot a food pellet at a swimming fish. Press the arrow keys to aim and Enter or Space to shoot.">
+      Reef Rescue 404. Return to Aakriti Aquatic using the home link below.
+    </canvas>
+    <div class="scene-wash" aria-hidden="true"></div>
+
+    <div class="game-interface">
+      <header class="hud-top">
         <a class="brand" href="/" aria-label="Aakriti Aquatic home">
           <span class="brand-mark" aria-hidden="true">A</span>
           <span class="brand-name"><b>Aakriti</b><small>AQUATIC</small></span>
         </a>
-        <a class="top-link" href="/#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+        <div class="hud-center" aria-live="polite">
+          <span class="game-icon" aria-hidden="true">✦</span>
+          <span>REEF RESCUE</span>
+          <i aria-hidden="true"></i>
+          <b id="levelLabel">LEVEL 01</b>
+        </div>
+        <div class="hud-right">
+          <div class="score-pill" aria-label="Score">
+            <span aria-hidden="true">✧</span>
+            <small>SCORE</small>
+            <b id="score">00</b>
+          </div>
+          <button class="sound-button" id="soundButton" type="button" aria-label="Turn sound off" aria-pressed="true">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9l5 6m0-6-5 6"/></svg>
+          </button>
+        </div>
       </header>
 
-      <main class="content-grid">
-        <section class="message" aria-labelledby="page-title">
-          <p class="eyebrow"><span>404</span><i aria-hidden="true"></i> LOST IN THE CURRENT</p>
-          <h1 id="page-title">You drifted<br>off <em>course.</em></h1>
-          <p class="intro">There’s no page here, but the water is fine. Let’s find a way back to Aakriti Aquatic.</p>
-          <nav class="quick-links" aria-label="Helpful links">
-            <a class="button button-primary" href="/">Back to the surface <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="/#shop">Browse fish food</a>
-          </nav>
-          <p class="tiny-note">If you followed a link, it may have moved with the tide.</p>
-        </section>
-
-        <section class="game-card" aria-labelledby="game-title">
-          <div class="game-heading">
-            <div>
-              <p class="eyebrow game-eyebrow">A LITTLE DETOUR</p>
-              <h2 id="game-title">Make a ripple.<br><em>Find your way back.</em></h2>
-            </div>
-            <span class="level-badge" id="levelLabel">LEVEL 01</span>
-          </div>
-          <p class="game-hint">Pop five bubbles to uncover a shortcut. Or head home whenever you’re ready.</p>
-          <div class="game-field" id="gameField" aria-label="Bubble popping game">
-            <span class="field-glow" aria-hidden="true"></span>
-            <button class="target-bubble bubble-one" type="button" data-bubble aria-label="Pop a bubble"></button>
-            <button class="target-bubble bubble-two" type="button" data-bubble aria-label="Pop a bubble"></button>
-            <button class="target-bubble bubble-three" type="button" data-bubble aria-label="Pop a bubble"></button>
-            <span class="field-caption" aria-hidden="true">FOLLOW THE CURRENT</span>
-          </div>
-          <div class="score-row">
-            <p id="gameStatus" role="status" aria-live="polite">Tap a glowing bubble to start your way back.</p>
-            <span class="score" id="score">00 <i>/ 05</i></span>
-          </div>
-          <progress id="progressMeter" max="5" value="0" aria-label="Bubbles popped"></progress>
-          <div class="home-shortcut" id="homeShortcut" hidden>
-            <span class="shortcut-icon" aria-hidden="true">↗</span>
-            <span><b>Shortcut found</b><small>The surface is just one click away.</small></span>
-            <a href="/">Go home</a>
-          </div>
-        </section>
+      <main class="stage-copy">
+        <p class="error-kicker"><span>404</span><i aria-hidden="true"></i> PAGE NOT FOUND</p>
+        <h1>Lost beneath<br><em>the surface.</em></h1>
+        <p class="intro">Looks like you wandered off course.<br>Help five little swimmers find their way home.</p>
+        <p class="game-prompt"><span class="prompt-dot" aria-hidden="true"></span><span id="gameStatus" role="status" aria-live="polite">Move to aim. Click to send a food pellet.</span></p>
       </main>
-      <footer class="page-footer"><span>AAKRITI AQUATIC</span><span>Return to calm water <i aria-hidden="true">·</i> <a href="/">Home</a></span></footer>
+
+      <footer class="hud-bottom">
+        <div class="ammo-block" aria-label="Pellets remaining">
+          <div class="ammo-label"><span>PELLET POUCH</span><b id="ammoCount">06 <i>/ 06</i></b></div>
+          <div class="ammo-dots" id="ammoDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="aim-hint"><b id="levelHint">LEVEL 01</b><i aria-hidden="true">·</i> MOVE TO AIM <i aria-hidden="true">·</i> CLICK TO FEED</p>
+        <div class="bottom-actions">
+          <button class="reset-button" id="resetButton" type="button"><span aria-hidden="true">↻</span> RESET</button>
+          <a class="home-button" href="/">RETURN TO AAKRITI <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
     </div>
+    <div class="level-flash" id="levelFlash" aria-hidden="true">LEVEL UP<span>QUICKER FISH AHEAD</span></div>
   </body>
 </html>
