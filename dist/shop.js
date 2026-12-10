@@ -1,3 +1,14 @@
+(() => {
+const runtimeVisit = document.currentScript?.src
+  ? new URL(document.currentScript.src, location.href).searchParams.get('visit')
+  : '';
+if (runtimeVisit && runtimeVisit !== window.__aakritiShopGeneration) return;
+window.__aakritiShopCleanup?.();
+const shopProductsRoot = document.querySelector('#products');
+if (!shopProductsRoot) return;
+const shopRuntimeIsActive = () => document.querySelector('#products') === shopProductsRoot
+  && (!runtimeVisit || window.__aakritiShopGeneration === runtimeVisit);
+
 const $ = selector => document.querySelector(selector);
 const money = value => '₹' + value.toLocaleString('en-IN');
 const storageKeys = {
@@ -463,7 +474,8 @@ detailForm.addEventListener('submit', event => {
   }
   if (checkout) location.hash = '/checkout';
 });
-window.addEventListener('hashchange', syncStorePage);
+const handleStoreHashChange = () => syncStorePage();
+window.addEventListener('hashchange', handleStoreHashChange);
 
 $('#clear-filters').addEventListener('click', () => {
   for (const field of ['#catalog-search', '#price-band']) $(field).value = '';
@@ -645,6 +657,7 @@ reviewBody.addEventListener('submit', event => {
 
 async function initialize() {
   catalog = await loadCatalog();
+  if (!shopRuntimeIsActive()) return;
   const storedCart = readLocal(storageKeys.cart, {});
   cart = storedCart && typeof storedCart === 'object' && !Array.isArray(storedCart) ? storedCart : {};
   const storedSaved = readLocal(storageKeys.saved, []);
@@ -703,7 +716,16 @@ async function initialize() {
   syncStorePage();
 }
 
-initialize().catch(error => {
+const cleanupShopRuntime = () => {
+  window.removeEventListener('hashchange', handleStoreHashChange);
+  if (window.__aakritiShopCleanup === cleanupShopRuntime) delete window.__aakritiShopCleanup;
+};
+window.__aakritiShopCleanup = cleanupShopRuntime;
+
+window.__aakritiShopReady = initialize().catch(error => {
+  if (!shopRuntimeIsActive()) return;
   console.error('Could not load Aakriti demo storefront', error);
-  $('#feedback').textContent = 'The collection could not load. Refresh to try again.';
+  const feedback = $('#feedback');
+  if (feedback) feedback.textContent = 'The collection could not load. Refresh to try again.';
 });
+})();

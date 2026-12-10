@@ -2,6 +2,12 @@ import { Scene, PerspectiveCamera, WebGLRenderer, HemisphereLight, DirectionalLi
 
 const tank = document.querySelector('.shoal');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let pageCurrentUntil = 0;
+let pageCurrentDirection = 1;
+document.addEventListener('aakriti:page-transition', event => {
+  pageCurrentDirection = event.detail?.direction < 0 ? -1 : 1;
+  pageCurrentUntil = performance.now() + 1050;
+});
 
 async function start() {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true });
@@ -226,6 +232,11 @@ async function start() {
         const direction = index % 2 ? 1 : -1;
         desiredX += dx / distance * pull - dy / distance * orbit * direction;
         desiredY += dy / distance * pull + dx / distance * orbit * direction;
+      }
+      if (now < pageCurrentUntil) {
+        const current = Math.sin(Math.PI * (pageCurrentUntil - now) / 1050);
+        desiredX -= pageCurrentDirection * 155 * current;
+        desiredY += Math.sin(phase + elapsed * 2) * 22 * current;
       }
       const edge = 38;
       let steerX = desiredX;

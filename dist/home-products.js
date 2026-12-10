@@ -1,4 +1,3 @@
-const productsRoot = document.querySelector('#home-products');
 const formatHomePrice = value => '₹' + Number(value).toLocaleString('en-IN');
 
 function homeProductCard(product) {
@@ -46,10 +45,13 @@ function homeProductCard(product) {
 }
 
 async function loadHomeProducts() {
+  const productsRoot = document.querySelector('#home-products');
+  if (!productsRoot) return;
   try {
     const response = await fetch('catalog.json?v=home-products-1');
     if (!response.ok) throw new Error('The collection is unavailable.');
     const catalog = await response.json();
+    if (document.querySelector('#home-products') !== productsRoot) return;
     const products = Array.isArray(catalog) ? catalog.filter(product =>
       product && typeof product.id === 'string' && typeof product.name === 'string'
       && typeof product.image === 'string' && product.packs && Object.keys(product.packs).length
@@ -64,6 +66,7 @@ async function loadHomeProducts() {
     }
     productsRoot.append(...products.map(homeProductCard));
   } catch {
+    if (document.querySelector('#home-products') !== productsRoot) return;
     const status = document.createElement('p');
     status.className = 'home-products-status';
     status.textContent = 'The collection is taking a moment to load. Please visit the shop to browse products.';
@@ -71,4 +74,5 @@ async function loadHomeProducts() {
   }
 }
 
+document.addEventListener('aakriti:page-enter', loadHomeProducts);
 loadHomeProducts();

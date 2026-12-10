@@ -10,6 +10,7 @@
 .site-brand:hover { transform:translateY(-2px); box-shadow:inset 0 1px #fff,0 12px 28px #00182070; }
 .site-logo { display:block; width:100%; height:100%; border-radius:14px; object-fit:contain; }
 .page-main { min-height:55vh; }
+.page-main:focus { outline:none; }
 .page-intro { width:min(88vw,1180px); margin:0 auto; padding:clamp(48px,8vh,100px) 0 46px; }
 .page-kicker { margin:0 0 14px; color:#d3e9df; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
 .page-kicker:before { content:""; display:inline-block; width:30px; height:1px; margin:0 12px 3px 0; background:#ffc994; }
