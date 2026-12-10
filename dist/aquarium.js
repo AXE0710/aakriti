@@ -18,7 +18,12 @@ async function start() {
   rim.position.set(-2, 3, -3);
   scene.add(rim);
 
-  const asset = await new GLTFLoader().loadAsync('./assets/betta.glb');
+  const loader = new GLTFLoader();
+  const schoolAssetRequest = loader.loadAsync('./assets/small-fish.glb').catch(error => {
+    console.warn('Small fish model unavailable', error);
+    return null;
+  });
+  const asset = await loader.loadAsync('./assets/betta.glb');
   const swimmers = [0, 1].map(index => {
     const root = new Group();
     const fish = asset.scene.clone(true);
@@ -73,6 +78,34 @@ async function start() {
     return { root, time, effort, phase: index * 2.4 };
   });
 
+  const schoolAsset = await schoolAssetRequest;
+  const cursorSchool = schoolAsset ? Array.from({ length: 6 }, (_, index) => {
+    const root = new Group();
+    const model = schoolAsset.scene.clone(true);
+    model.position.y = -0.393;
+    root.add(model);
+    const time = { value: 0 };
+    model.traverse(part => {
+      if (!part.isMesh) return;
+      part.material = part.material.clone();
+      part.material.roughness = 0.45;
+      part.material.onBeforeCompile = shader => {
+        shader.uniforms.schoolTime = time;
+        shader.vertexShader = 'uniform float schoolTime;\n' + shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+           float tail = smoothstep(0.08, 0.42, 0.5 - position.x);
+           float wave = schoolTime * 7.0 + position.x * 13.0;
+           transformed.z += tail * 0.025 * sin(wave);
+           transformed.y += tail * 0.012 * cos(wave);`
+        );
+      };
+    });
+    root.visible = false;
+    scene.add(root);
+    return { root, time, phase: index * 1.13, positioned: false };
+  }) : [];
+
   let elapsed = 0;
   let last = 0;
   const trail = [];
@@ -81,6 +114,35 @@ async function start() {
   let swimSpeed = 0;
   let extraBeats = 0;
   let previousScroll = 0;
+  const cursor = { x: 0, y: 0, lastX: 0, lastY: 0, heading: 0, active: false };
+  let cursorHideTimer;
+  function rememberPointer(event) {
+    const x = event.clientX;
+    const y = event.clientY;
+    const dx = x - cursor.lastX;
+    const dy = y - cursor.lastY;
+    if (cursor.active && Math.hypot(dx, dy) > 1.5) cursor.heading = Math.atan2(dy, dx);
+    if (!cursor.active) {
+      cursor.heading = 0;
+      cursorSchool.forEach(schoolFish => { schoolFish.positioned = false; });
+    }
+    cursor.x = x;
+    cursor.y = y;
+    cursor.lastX = x;
+    cursor.lastY = y;
+    cursor.active = true;
+    clearTimeout(cursorHideTimer);
+    if (event.pointerType === 'touch') cursorHideTimer = setTimeout(hideCursor, 2200);
+    if (reduced.matches) render(performance.now());
+  }
+  function hideCursor() {
+    cursor.active = false;
+    cursorSchool.forEach(schoolFish => {
+      schoolFish.root.visible = false;
+      schoolFish.positioned = false;
+    });
+    if (reduced.matches) render(performance.now());
+  }
   function rememberScroll() {
     const offset = Math.max(0, scrollY);
     if (reduced.matches) {
@@ -147,6 +209,41 @@ async function start() {
         Math.atan2(vy, Math.hypot(vx, vz)));
       root.scale.setScalar(Math.min(near ? 1.38 : 0.64, halfWidth * (near ? 1.14 : 0.63)));
     });
+    cursorSchool.forEach((schoolFish, index) => {
+      const { root, time, phase } = schoolFish;
+      if (!cursor.active) {
+        root.visible = false;
+        schoolFish.positioned = false;
+        return;
+      }
+      const row = Math.floor(index / 2);
+      const side = index % 2 ? 1 : -1;
+      const directionX = Math.cos(cursor.heading);
+      const directionY = Math.sin(cursor.heading);
+      const behind = 20 + row * 19;
+      const spread = side * (8 + row * 3);
+      const targetX = cursor.x - directionX * behind - directionY * spread;
+      const targetY = cursor.y - directionY * behind + directionX * spread;
+      const depth = -0.34 - (index % 3) * 0.025;
+      const perspective = (camera.position.z - depth) / camera.position.z;
+      const worldX = (targetX / innerWidth * 2 - 1) * halfWidth * perspective;
+      const worldY = (1 - targetY / innerHeight * 2) * halfHeight * perspective;
+      if (!schoolFish.positioned) {
+        root.position.set(worldX, worldY, depth);
+        schoolFish.positioned = true;
+      } else {
+        const follow = reduced.matches ? 1 : 1 - Math.exp(-7 * dt);
+        root.position.x += (worldX - root.position.x) * follow;
+        root.position.y += (worldY - root.position.y) * follow;
+        root.position.z += (depth - root.position.z) * follow;
+      }
+      const tailSway = reduced.matches ? 0 : 0.025 * Math.sin(elapsed * 4 + phase);
+      root.rotation.order = 'YXZ';
+      root.rotation.set(0, 0, cursor.heading + tailSway);
+      root.scale.setScalar(0.055 + (index % 3) * 0.004);
+      root.visible = true;
+      time.value = elapsed * 1.6 + phase;
+    });
     renderer.render(scene, camera);
   }
   function sync() {
@@ -167,6 +264,13 @@ async function start() {
   tank.append(renderer.domElement);
   tank.classList.add('model-ready');
   window.addEventListener('scroll', rememberScroll, { passive: true });
+  window.addEventListener('pointermove', rememberPointer, { passive: true });
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') rememberPointer(event);
+  }, { passive: true });
+  window.addEventListener('pointerleave', hideCursor);
+  document.addEventListener('mouseleave', hideCursor);
+  window.addEventListener('blur', hideCursor);
   rememberScroll();
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', sync);
