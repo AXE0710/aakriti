@@ -7,7 +7,7 @@
     <meta name="description" content="Browse Aakriti Aquatic fish foods and explore the demo shop.">
     <title>Shop fish food · Aakriti Aquatic</title>
     <link rel="stylesheet" href="style.css?v=fish-art-removed-1">
-    <link rel="stylesheet" href="shop.css?v=site-polish-2">
+    <link rel="stylesheet" href="shop.css?v=site-polish-3">
     <link rel="stylesheet" href="pages.css?v=site-polish-2">
     <script defer src="site-nav.js?v=multi-page-1"></script>
     <script defer src="water.js?v=fish-art-removed-1"></script>
@@ -51,13 +51,13 @@
       </section>
       <section id="product-page" hidden aria-labelledby="detail-title">
         <a href="#shop">Back to shop</a>
-        <div class="detail-layout"><img id="detail-photo" alt=""><div>
+        <div class="detail-layout"><img id="detail-photo" alt=""><div class="detail-copy">
           <p id="detail-category" class="category"></p><h1 id="detail-title" tabindex="-1"></h1><p id="detail-description"></p>
           <a class="text-action" id="detail-reviews">Reviews</a>
           <form id="detail-form">
             <fieldset class="pack-options"><legend>Choose your size</legend><div id="detail-sizes"></div></fieldset>
             <div class="quantity-field"><label for="product-quantity">Quantity</label><div class="quantity-stepper"><button type="button" id="quantity-less" aria-label="Decrease quantity">−</button><input id="product-quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric" required><button type="button" id="quantity-more" aria-label="Increase quantity">+</button></div></div>
-            <p id="detail-price"></p><button class="buy" type="submit">Add to bag</button><button class="text-action" id="detail-checkout" type="submit">Add &amp; checkout</button><p role="status" id="detail-status"></p>
+            <p id="detail-price"></p><div class="detail-actions"><button class="buy" type="submit">Add to bag</button><button class="text-action" id="detail-checkout" type="submit">Add &amp; checkout</button></div><p role="status" id="detail-status"></p>
           </form>
         </div></div>
       </section>
