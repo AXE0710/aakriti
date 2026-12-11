@@ -1,5 +1,5 @@
 (() => {
-  const pagePaths = new Set(['/', '/index.html', '/shop.html', '/guide.html', '/care.html', '/about.html', '/support.html']);
+  const pagePaths = new Set(['/', '/index.html', '/shop.html', '/guide.html', '/care.html', '/about.html', '/support.html', '/contact.html']);
   const canonicalPath = path => path === '/index.html' ? '/' : path;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let activePath = canonicalPath(location.pathname);
@@ -28,6 +28,20 @@
     return element.animate(frames, options);
   }
 
+  function updateCurrentNav(path, hash = location.hash) {
+    const shopSectionActive = path === '/' && hash === '#shop';
+    for (const link of document.querySelectorAll('.site-nav a')) {
+      if (link.id === 'open-account' || link.id === 'open-cart') continue;
+      const target = new URL(link.href, location.href);
+      const linkPath = canonicalPath(target.pathname);
+      const current = shopSectionActive
+        ? linkPath === '/' && target.hash === '#shop'
+        : linkPath === path && target.hash !== '#shop';
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
   function updateSharedChrome(nextDocument, nextPath) {
     const title = nextDocument.querySelector('title');
     if (title) document.title = title.textContent;
@@ -39,12 +53,7 @@
     const currentSkipLink = document.querySelector('.skip-link');
     if (nextSkipLink && currentSkipLink) currentSkipLink.href = nextSkipLink.getAttribute('href');
 
-    for (const link of document.querySelectorAll('.site-nav a')) {
-      if (link.id === 'open-account' || link.id === 'open-cart') continue;
-      const linkPath = canonicalPath(new URL(link.href, location.href).pathname);
-      if (linkPath === nextPath) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
+    updateCurrentNav(nextPath);
 
     const accountLink = document.querySelector('#open-account');
     const cartLink = document.querySelector('#open-cart');
@@ -82,12 +91,37 @@
     });
   }
 
+  function loadHomeProductsRuntime(id) {
+    if (window.__aakritiHomeProductsInitialized) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/home-products.js?v=home-products-5&visit=' + id;
+      script.onload = () => { script.remove(); resolve(); };
+      script.onerror = () => { script.remove(); reject(new Error('Could not initialize the home product collection.')); };
+      document.head.append(script);
+    });
+  }
+
+  function loadContactRuntime(id) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/contact.js?v=contact-form-1&visit=' + id;
+      script.onload = () => { script.remove(); resolve(); };
+      script.onerror = () => { script.remove(); reject(new Error('Could not initialize the contact form.')); };
+      document.head.append(script);
+    });
+  }
+
   async function navigate(target, { pushHistory = true, direction = 1 } = {}) {
     const nextPath = canonicalPath(target.pathname);
     if (!pagePaths.has(nextPath)) return false;
 
     if (nextPath === activePath) {
-      if (target.hash) return false;
+      if (target.hash) {
+        updateCurrentNav(nextPath, target.hash);
+        return false;
+      }
+      updateCurrentNav(nextPath, '');
       if (nextPath === '/shop.html') {
         if (location.hash !== '#shop') location.hash = 'shop';
         else document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
@@ -153,6 +187,8 @@
     document.dispatchEvent(new CustomEvent('aakriti:page-enter', { detail: { path: nextPath } }));
 
     const enteringShop = nextPath === '/shop.html' && Boolean(nextDocument.querySelector('script[src*="shop.js"]'));
+    const enteringHomeProducts = nextPath === '/' && Boolean(nextDocument.querySelector('script[src*="home-products.js"]'));
+    const enteringContact = nextPath === '/contact.html' && Boolean(nextDocument.querySelector('script[src*="contact.js"]'));
     const waitForStoreRoute = enteringShop && target.hash.startsWith('#/');
     if (waitForStoreRoute) {
       gatedMain = incomingMain;
@@ -167,6 +203,20 @@
     if (enteringShop) {
       try {
         await loadShopRuntime(id);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    if (enteringHomeProducts) {
+      try {
+        await loadHomeProductsRuntime(id);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    if (enteringContact) {
+      try {
+        await loadContactRuntime(id);
       } catch (error) {
         console.error(error);
       }
@@ -200,7 +250,10 @@
     const target = new URL(link.href, location.href);
     if (target.origin !== location.origin || !pagePaths.has(canonicalPath(target.pathname))) return;
     if (canonicalPath(target.pathname) === activePath && target.hash.startsWith('#/')) return;
-    if (canonicalPath(target.pathname) === activePath && target.hash) return;
+    if (canonicalPath(target.pathname) === activePath && target.hash) {
+      updateCurrentNav(activePath, target.hash);
+      return;
+    }
 
     event.preventDefault();
     navigate(target, { pushHistory: true, direction: 1 });
@@ -212,6 +265,7 @@
   });
 
   window.addEventListener('hashchange', () => {
+    updateCurrentNav(activePath);
     const routeChanged = previousHash.startsWith('#/') || location.hash.startsWith('#/');
     previousHash = location.hash;
     if (activePath !== '/shop.html' || !routeChanged || reduceMotion.matches) return;

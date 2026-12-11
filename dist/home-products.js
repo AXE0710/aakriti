@@ -21,15 +21,10 @@ function homeProductCard(product) {
 
   const copy = document.createElement('div');
   copy.className = 'home-product-copy';
-  const detail = document.createElement('p');
-  detail.className = 'fine';
-  detail.textContent = [product.zone, product.form].filter(Boolean).join(' · ');
   const heading = document.createElement('h3');
   heading.className = 'home-product-title';
   heading.textContent = product.name;
-  const description = document.createElement('p');
-  description.textContent = product.description;
-  copy.append(detail, heading, description);
+  copy.append(heading);
   card.append(copy);
 
   const meta = document.createElement('div');
@@ -55,7 +50,7 @@ async function loadHomeProducts() {
     const products = Array.isArray(catalog) ? catalog.filter(product =>
       product && typeof product.id === 'string' && typeof product.name === 'string'
       && typeof product.image === 'string' && product.packs && Object.keys(product.packs).length
-    ).slice(0, 3) : [];
+    ) : [];
     productsRoot.replaceChildren();
     if (!products.length) {
       const empty = document.createElement('p');
@@ -74,5 +69,8 @@ async function loadHomeProducts() {
   }
 }
 
-document.addEventListener('aakriti:page-enter', loadHomeProducts);
+if (!window.__aakritiHomeProductsInitialized) {
+  window.__aakritiHomeProductsInitialized = true;
+  document.addEventListener('aakriti:page-enter', loadHomeProducts);
+}
 loadHomeProducts();

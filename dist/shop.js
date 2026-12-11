@@ -26,7 +26,6 @@ let saved = [];
 let reviews = {};
 let profile = { name: '', email: '', address: '', pin: '' };
 let orders = [];
-let selectedZone = 'All';
 let activeReviewProduct = '';
 let orderKey = '';
 let couponCode = '';
@@ -95,37 +94,8 @@ function changeQuantity(key, delta) {
   persistCart();
 }
 
-function productRating(id) {
-  const entries = Array.isArray(reviews[id]) ? reviews[id] : [];
-  return entries.length
-    ? entries.reduce((sum, review) => sum + review.rating, 0) / entries.length
-    : 0;
-}
-
-function productPrice(product) {
-  return Math.min(...Object.values(product.packs));
-}
-
 function renderProducts() {
-  const search = $('#catalog-search').value.trim().toLowerCase();
-  const band = $('#price-band').value;
-  const [min, max] = band.split('-').map(Number);
-  $('#clear-filters').hidden = !search && !band && selectedZone === 'All' && $('#sort-products').value === 'featured';
-
-  let matches = catalog.filter(product => {
-    const matchesZone = selectedZone === 'All' || (selectedZone === 'Saved'
-      ? saved.includes(product.id)
-      : product.zone === selectedZone);
-    const searchable = [product.name, product.zone, product.form, product.description].join(' ').toLowerCase();
-    const matchesSearch = !search || searchable.includes(search);
-    const matchesPrice = !band || (productPrice(product) >= min && productPrice(product) <= max);
-    return matchesZone && matchesSearch && matchesPrice;
-  });
-  const sort = $('#sort-products').value;
-  if (sort === 'name') matches.sort((a, b) => a.name.localeCompare(b.name));
-  if (sort === 'price-low') matches.sort((a, b) => productPrice(a) - productPrice(b));
-  if (sort === 'price-high') matches.sort((a, b) => productPrice(b) - productPrice(a));
-  if (sort === 'rating') matches.sort((a, b) => productRating(b.id) - productRating(a.id));
+  const matches = catalog;
 
   $('#result-count').textContent = matches.length + (matches.length === 1 ? ' product' : ' products');
   $('#products').innerHTML = matches.map(product => {
@@ -141,7 +111,7 @@ function renderProducts() {
     </article>`;
   }).join('');
   if (matches.length === 0) {
-    $('#products').innerHTML = '<p class="empty-state">No fish food matches those choices. Clear filters to browse the collection.</p>';
+    $('#products').innerHTML = '<p class="empty-state">No fish food is currently available.</p>';
   }
   $('#feedback').textContent = '';
 }
@@ -374,13 +344,8 @@ $('#products').addEventListener('click', event => {
   if (saveButton) {
     const id = saveButton.dataset.id;
     updateSaved(id);
-    if (selectedZone === 'Saved') {
-      renderProducts();
-      ($('#products .save-trigger') || $('#filters [aria-pressed=true]')).focus();
-    } else {
-      saveButton.setAttribute('aria-pressed', String(saved.includes(id)));
-      saveButton.title = saved.includes(id) ? 'Remove from saved' : 'Save product';
-    }
+    saveButton.setAttribute('aria-pressed', String(saved.includes(id)));
+    saveButton.title = saved.includes(id) ? 'Remove from saved' : 'Save product';
     return;
   }
   const card = event.target.closest('.product');
@@ -503,17 +468,6 @@ detailForm.addEventListener('submit', event => {
 });
 const handleStoreHashChange = () => syncStorePage();
 window.addEventListener('hashchange', handleStoreHashChange);
-
-$('#clear-filters').addEventListener('click', () => {
-  for (const field of ['#catalog-search', '#price-band']) $(field).value = '';
-  $('#sort-products').value = 'featured';
-  $('#filters button').click();
-  $('#catalog-search').focus();
-});
-
-$('#catalog-search').addEventListener('input', renderProducts);
-$('#price-band').addEventListener('change', renderProducts);
-$('#sort-products').addEventListener('change', renderProducts);
 
 bagBody.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -717,28 +671,6 @@ async function initialize() {
   const storedPin = readSession(storageKeys.pin);
   deliveryPin = /^\d{6}$/.test(storedPin) ? storedPin : '';
   persistCart();
-  const prices = [...new Set(catalog.map(productPrice))].sort((a, b) => a - b);
-  const groups = Math.min(3, prices.length);
-  $('#price-band').disabled = groups < 2;
-  for (let i = 0; groups > 1 && i < groups; i++) {
-    const min = prices[Math.floor(i * prices.length / groups)];
-    const max = prices[Math.floor((i + 1) * prices.length / groups) - 1];
-    $('#price-band').add(new Option(min === max ? money(min) : money(min) + ' – ' + money(max), min + '-' + max));
-  }
-  for (const zone of ['All', ...new Set(catalog.map(product => product.zone)), 'Saved']) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = zone;
-    button.setAttribute('aria-pressed', String(zone === 'All'));
-    button.addEventListener('click', () => {
-      selectedZone = zone;
-      for (const filter of $('#filters').children) {
-        filter.setAttribute('aria-pressed', String(filter === button));
-      }
-      renderProducts();
-    });
-    $('#filters').append(button);
-  }
   renderProducts();
   syncStorePage();
 }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#032630">
+    <meta name="description" content="Contact Aakriti Aquatic with questions about our fish food and website.">
+    <title>Contact Us · Aakriti Aquatic</title>
+    <link rel="stylesheet" href="style.css?v=fish-art-removed-1">
+    <link rel="stylesheet" href="shop.css?v=site-polish-1">
+    <link rel="stylesheet" href="pages.css?v=contact-form-1">
+    <script defer src="site-nav.js?v=multi-page-1"></script>
+    <script defer src="contact.js?v=contact-form-1"></script>
+    <script defer src="water.js?v=fish-art-removed-1"></script>
+    <script type="module" src="aquarium.js?v=independent-roam-1"></script>
+    <script defer src="page-transitions.js?v=site-pages-3"></script>
+  </head>
+  <body id="surface">
+    <div class="water" aria-hidden="true"></div>
+    <div class="shoal" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-brand" href="/" aria-label="Aakriti Aquatic home"><img class="site-logo" src="/assets/aakriti-logo.jpg" alt=""></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Home</a><a href="/#shop">Shop</a><a href="/about.html">About</a><a href="/contact.html" aria-current="page">Contact Us</a>
+        <a id="open-account" href="/shop.html#/account" title="Account"><span class="visually-hidden">Account</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"></path></svg></a><a id="open-cart" href="/shop.html#/bag" title="Shopping bag"><span class="visually-hidden">Shopping bag, </span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 12h-15z"></path><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5"></path></svg><b id="bag-count">0</b><span class="visually-hidden"> items</span></a>
+      </nav>
+    </header>
+    <main id="main-content" class="page-main">
+      <section class="page-intro">
+        <p class="page-kicker">Contact Us</p>
+        <h1>We’re here<br><em>to help.</em></h1>
+        <p class="page-lede">Questions about Aakriti Aquatic? Send us an email and we’ll be glad to hear from you.</p>
+        <div class="page-actions"><a class="button" href="#contact-form">Send us a message <span aria-hidden="true">↘</span></a></div>
+      </section>
+      <section class="page-section contact-section" aria-labelledby="contact-form-title">
+        <div class="contact-copy">
+          <h2 id="contact-form-title">Send us a message</h2>
+          <p>Fill out the form and your email app will open with a draft to review and send. This site does not send or store your message.</p>
+          <p>Prefer email? <a href="mailto:connect@auroviaadvisory.com">connect@auroviaadvisory.com</a></p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" maxlength="2000" required></textarea>
+          <button class="button" type="submit">Continue to email <span aria-hidden="true">↗</span></button>
+          <p class="contact-form-note" id="contact-form-note">Your email app will open so you can review and send the message.</p>
+          <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>AAKRITI AQUATIC</span>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/#shop">Shop</a><a href="/about.html">About</a><a href="/contact.html">Contact Us</a></nav>
+    </footer>
+  </body>
+</html>

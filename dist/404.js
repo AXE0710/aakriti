@@ -368,7 +368,7 @@
   function drawFish(swimmer, time) {
     const age = swimmer.popped ? Math.max(0, (swimmer.popAt - performance.now()) / 250) : 1;
     if (age <= 0) return;
-    const wag = Math.sin(time * .009 * swimmer.trail + swimmer.phase) * 4;
+    const wag = Math.sin(time * .014 * swimmer.trail + swimmer.phase) * 8;
     ctx.save();
     ctx.translate(swimmer.x, swimmer.y + Math.sin(time * .002 + swimmer.phase) * 2);
     ctx.rotate(Math.sin(time * .0013 + swimmer.phase) * .045);
