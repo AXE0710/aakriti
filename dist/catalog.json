@@ -1,5 +1,23 @@
 [
   {
+    "id": "aakriti-dana-premium-60",
+    "name": "Aakriti Dana Premium 60% Protein Aquarium Fish Food",
+    "zone": "Freshwater",
+    "form": "High-protein pellets",
+    "description": "Premium daily pellets with 60% protein, vitamins, and minerals to support colour, growth, and digestion in freshwater ornamental fish.",
+    "image": "/assets/aakriti-dana-60-main.webp",
+    "images": [
+      "/assets/aakriti-dana-60-main.webp",
+      "/assets/aakriti-dana-60-aquarium.webp",
+      "/assets/aakriti-dana-60-ingredients.webp",
+      "/assets/aakriti-dana-60-benefits.webp",
+      "/assets/aakriti-dana-60-premium.webp"
+    ],
+    "packs": {
+      "100 g": 269
+    }
+  },
+  {
     "id": "B0HRVK8RVB",
     "name": "Aakriti Dana Aquarium Fish Food",
     "zone": "Freshwater",
@@ -8,6 +26,28 @@
     "image": "https://m.media-amazon.com/images/I/31pe8106M8L._SY300_SX300_QL70_ML2_.jpg",
     "packs": {
       "100 g": 269
+    }
+  },
+  {
+    "id": "aakriti-demo-surface-flakes",
+    "name": "Surface Flakes · Sample",
+    "zone": "Freshwater",
+    "form": "Floating flakes",
+    "description": "Sample listing for freshwater fish that feed near the surface. Confirm the formula, pack details, and price before launch.",
+    "image": "/assets/sample-surface-flakes.svg",
+    "packs": {
+      "100 g": 219
+    }
+  },
+  {
+    "id": "aakriti-demo-sinking-wafers",
+    "name": "Sinking Wafers · Sample",
+    "zone": "Freshwater",
+    "form": "Sinking wafers",
+    "description": "Sample listing for freshwater fish that feed near the bottom. Confirm the formula, pack details, and price before launch.",
+    "image": "/assets/sample-sinking-wafers.svg",
+    "packs": {
+      "100 g": 239
     }
   }
 ]

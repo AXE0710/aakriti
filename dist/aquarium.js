@@ -132,6 +132,9 @@ async function start() {
   let destination = 0;
   let following = 0;
   let swimSpeed = 0;
+  let nearDestination = Math.max(0, scrollY);
+  let nearFollowing = nearDestination;
+  let nearSpeed = 0;
   let extraBeats = 0;
   let previousScroll = 0;
   const cursor = { x: 0, y: 0, active: false };
@@ -150,11 +153,14 @@ async function start() {
   }
   function rememberScroll() {
     const offset = Math.max(0, scrollY);
+    nearDestination = offset;
     if (reduced.matches) {
       trail.length = 0;
       destination = 0;
       following = 0;
       swimSpeed = 0;
+      nearFollowing = offset;
+      nearSpeed = 0;
     } else if (offset < previousScroll || offset === 0) {
       trail.length = 0;
       destination = Math.min(offset, Math.max(destination, following));
@@ -172,6 +178,15 @@ async function start() {
     const targetSpeed = cruise * Math.tanh((destination - following) / (cruise * 0.65));
     swimSpeed += (targetSpeed - swimSpeed) * (1 - Math.exp(-4 * dt));
     following += swimSpeed * dt;
+    if (reduced.matches) {
+      nearFollowing = nearDestination;
+      nearSpeed = 0;
+    } else {
+      const nearCruise = innerHeight * 0.16;
+      const nearTargetSpeed = nearCruise * Math.tanh((nearDestination - nearFollowing) / (nearCruise * 0.8));
+      nearSpeed += (nearTargetSpeed - nearSpeed) * (1 - Math.exp(-2.1 * dt));
+      nearFollowing += nearSpeed * dt;
+    }
     const exertion = Math.abs(swimSpeed) / cruise;
     extraBeats += exertion * dt * 0.75;
     last = now;
@@ -180,38 +195,46 @@ async function start() {
     const halfWidth = halfHeight * camera.aspect;
     swimmers.forEach(({ root, time, effort, phase }, index) => {
       const near = index === 0;
-      const rhythm = elapsed * (near ? 0.94 : 1.17) + phase;
+      const rhythmRate = near ? 0.66 : 0.9;
+      const pathRate = near ? 0.34 : 0.42;
+      const rhythm = elapsed * rhythmRate + phase;
       const drive = 0.5 + 0.5 * Math.cos(rhythm);
-      effort.value = near ? drive : Math.min(1, drive + exertion * 0.6);
-      const angle = elapsed * (near ? 0.48 : 0.59) + 0.48 * Math.sin(rhythm) + phase;
-      time.value = elapsed + 0.34 * Math.sin(rhythm) + phase + (near ? 0 : extraBeats);
+      effort.value = near ? 0.28 + drive * 0.42 : Math.min(0.84, 0.34 + drive * 0.38 + exertion * 0.3);
+      const angle = elapsed * pathRate + 0.28 * Math.sin(rhythm) + phase;
+      const swimClock = elapsed * (near ? 0.67 : 0.82) + 0.22 * Math.sin(rhythm) + phase
+        + (near ? 0 : extraBeats * 0.5);
+      time.value = swimClock;
       const horizontal = (near ? 0.39 : 0.51) * halfWidth;
       const vertical = (near ? 0.13 : 0.105) * halfHeight;
       const depth = near ? 0.46 : 0.36;
       const center = mobile ? 0.04 : 0.41;
+      const sway = halfWidth * 0.018 * Math.sin(elapsed * 0.25 + phase * 1.3);
+      const bob = halfHeight * 0.025 * Math.sin(elapsed * 0.36 + phase);
       root.position.set(
-        center * halfWidth + horizontal * Math.sin(angle),
+        center * halfWidth + horizontal * Math.sin(angle) + sway,
         ((mobile ? -0.40 : -0.10) + (near ? 0 : 0.51)) * halfHeight
-          + vertical * Math.sin(2 * angle + phase),
+          + vertical * Math.sin(2 * angle + phase) + bob,
         (near ? -0.55 : -0.7) + depth * Math.cos(angle)
       );
       // Convert scroll distance to world units at this fish's depth.
       const unitsPerPixel = 2 * halfHeight * (camera.position.z - root.position.z)
         / (camera.position.z * innerHeight);
-      root.position.y += (scrollY - (near ? 0 : following)) * unitsPerPixel;
+      root.position.y += (near ? nearFollowing : scrollY - following) * unitsPerPixel;
       // Aim along the path tangent so the head leads both climbs and depth turns.
-      const turnRate = (near ? 0.48 : 0.59) + 0.48 * (near ? 0.94 : 1.17) * Math.cos(rhythm);
+      const turnRate = pathRate + 0.28 * rhythmRate * Math.cos(rhythm);
       const bend = following / innerHeight * Math.PI * 2;
       const arcWidth = near ? 0 : halfWidth * 0.14;
       root.position.x += arcWidth * Math.sin(bend);
       const vx = horizontal * Math.cos(angle) * turnRate
+        + halfWidth * 0.018 * 0.25 * Math.cos(elapsed * 0.25 + phase * 1.3)
         + arcWidth * Math.cos(bend) * 2 * Math.PI * swimSpeed / innerHeight;
       const vz = -depth * Math.sin(angle) * turnRate;
       const vy = 2 * vertical * Math.cos(2 * angle + phase) * turnRate
-        - (near ? 0 : swimSpeed * unitsPerPixel);
+        + halfHeight * 0.025 * 0.36 * Math.cos(elapsed * 0.36 + phase)
+        + (near ? nearSpeed : -swimSpeed) * unitsPerPixel;
       root.rotation.order = 'YXZ';
-      root.rotation.set(0.06 * Math.sin(angle), Math.atan2(-vz, vx),
-        Math.atan2(vy, Math.hypot(vx, vz)));
+      root.rotation.set(0.06 * Math.sin(angle) + 0.025 * Math.sin(elapsed * 0.54 + phase),
+        Math.atan2(-vz, vx), Math.atan2(vy, Math.hypot(vx, vz)) + 0.035 * Math.sin(elapsed * 0.38 + phase));
       root.scale.setScalar(Math.min(near ? 1.38 : 0.64, halfWidth * (near ? 1.14 : 0.63)));
     });
     cursorSchool.forEach((schoolFish, index) => {

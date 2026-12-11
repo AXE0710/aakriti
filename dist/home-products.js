@@ -48,7 +48,7 @@ async function loadHomeProducts() {
   const productsRoot = document.querySelector('#home-products');
   if (!productsRoot) return;
   try {
-    const response = await fetch('catalog.json?v=home-products-1');
+    const response = await fetch('catalog.json?v=collection-3');
     if (!response.ok) throw new Error('The collection is unavailable.');
     const catalog = await response.json();
     if (document.querySelector('#home-products') !== productsRoot) return;

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title">
+  <title id="title">Sample Aakriti Dana sinking wafers pouch</title>
+  <defs>
+    <linearGradient id="pouch" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#e6a89a"/>
+      <stop offset=".52" stop-color="#cb7669"/>
+      <stop offset="1" stop-color="#974d4b"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.2" width="1.6" height="1.6">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1b302c" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="640" fill="#fbfaf6"/>
+  <ellipse cx="321" cy="548" rx="146" ry="18" fill="#183a35" opacity=".1"/>
+  <g filter="url(#shadow)" transform="rotate(2 320 320)">
+    <path d="M204 100 436 100 449 142 442 502 Q320 529 198 502 L191 142Z" fill="url(#pouch)" stroke="#874840" stroke-width="4"/>
+    <path d="M199 136h243M201 148h239M208 480q112 22 224 0" fill="none" stroke="#fff4e9" stroke-opacity=".66" stroke-width="5"/>
+    <path d="M207 184q113-19 226 0v237q-113 25-226 0z" fill="#fff7ef" stroke="#f7e4dc" stroke-width="3"/>
+    <circle cx="320" cy="236" r="40" fill="#0d5553"/>
+    <path d="M297 237q24-25 48 0-24 25-48 0m48 0 17-14v28z" fill="#f4c879"/>
+    <circle cx="304" cy="235" r="2.8" fill="#fff"/>
+    <text x="320" y="291" fill="#164844" font-family="Georgia,serif" font-size="27" text-anchor="middle">Aakriti Dana</text>
+    <text x="320" y="333" fill="#164844" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="middle">SINKING WAFERS</text>
+    <path d="M252 356q68-22 136 0" fill="none" stroke="#c77a69" stroke-width="3"/>
+    <text x="320" y="388" fill="#526c60" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">DEMO SAMPLE</text>
+    <text x="320" y="447" fill="#fff2e9" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="middle">FRESHWATER · 100 g</text>
+  </g>
+</svg>

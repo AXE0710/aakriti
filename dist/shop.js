@@ -363,7 +363,7 @@ function updateSaved(id) {
 }
 
 function loadCatalog() {
-  return fetch('catalog.json?v=dana-1').then(response => {
+  return fetch('catalog.json?v=collection-3').then(response => {
     if (!response.ok) throw new Error('Catalog request failed');
     return response.json();
   });
@@ -389,6 +389,14 @@ $('#products').addEventListener('click', event => {
 
 let detailProduct;
 const detailForm = $('#detail-form');
+$('#detail-thumbnails').addEventListener('click', event => {
+  const button = event.target.closest('.detail-thumbnail');
+  if (!button || !detailProduct) return;
+  $('#detail-photo').src = button.dataset.imageSrc;
+  for (const thumbnail of $('#detail-thumbnails').querySelectorAll('.detail-thumbnail')) {
+    thumbnail.setAttribute('aria-pressed', String(thumbnail === button));
+  }
+});
 
 function syncStorePage() {
   const [, route, id] = location.hash.slice(1).split('/');
@@ -429,7 +437,26 @@ function syncStorePage() {
     return;
   }
   $('#detail-title').textContent = detailProduct.name;
-  $('#detail-photo').src = detailProduct.image;
+  const detailImages = Array.isArray(detailProduct.images) && detailProduct.images.length
+    ? detailProduct.images.filter(source => typeof source === 'string')
+    : [detailProduct.image];
+  $('#detail-photo').src = detailImages[0] || detailProduct.image;
+  $('#detail-photo').alt = detailProduct.name + ' pack';
+  const thumbnails = $('#detail-thumbnails');
+  thumbnails.replaceChildren(...(detailImages.length > 1 ? detailImages.map((source, index) => {
+    const button = document.createElement('button');
+    button.className = 'detail-thumbnail';
+    button.type = 'button';
+    button.dataset.imageSrc = source;
+    button.setAttribute('aria-label', 'Show product image ' + (index + 1));
+    button.setAttribute('aria-pressed', String(index === 0));
+    const image = document.createElement('img');
+    image.src = source;
+    image.alt = '';
+    image.loading = 'lazy';
+    button.append(image);
+    return button;
+  }) : []));
   $('#detail-category').textContent = detailProduct.zone + ' · ' + detailProduct.form;
   $('#detail-description').textContent = detailProduct.description;
   $('#detail-reviews').href = '#/reviews/' + detailProduct.id;
