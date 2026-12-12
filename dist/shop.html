@@ -8,9 +8,9 @@
     <title>Shop fish food · Aakriti Aquatic</title>
     <link rel="stylesheet" href="style.css?v=fish-art-removed-1">
     <link rel="stylesheet" href="shop.css?v=all-products-no-filters-1">
-    <link rel="stylesheet" href="pages.css?v=interaction-motion-1">
+    <link rel="stylesheet" href="pages.css?v=home-category-products-1">
     <script defer src="site-nav.js?v=cart-add-motion-1"></script>
-    <script defer src="home-products.js?v=home-products-5"></script>
+    <script defer src="home-products.js?v=home-category-products-1"></script>
     <script defer src="water.js?v=fish-art-removed-1"></script>
     <script type="module" src="aquarium.js?v=independent-roam-1"></script>
     <script defer src="shop.js?v=cart-add-motion-1"></script>
@@ -24,8 +24,9 @@
       <a class="site-brand" href="/" aria-label="Aakriti Aquatic home"><img class="site-logo" src="/assets/aakriti-logo.jpg" alt=""></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/">Home</a><a href="/#shop">Shop</a><a href="/about.html">About</a><a href="/contact.html">Contact Us</a>
-        <a id="open-account" href="#/account" title="Account"><span class="visually-hidden">Account</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"></path></svg></a><a id="open-cart" href="#/bag" title="Shopping bag"><span class="visually-hidden">Shopping bag, </span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 12h-15z"></path><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5"></path></svg><b id="bag-count">0</b><span class="visually-hidden"> items</span></a>
+
       </nav>
+      <div class="site-actions"><a id="open-account" href="#/account" title="Account"><span class="visually-hidden">Account</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"></path></svg></a><a id="open-cart" href="#/bag" title="Shopping bag"><span class="visually-hidden">Shopping bag, </span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 12h-15z"></path><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5"></path></svg><b id="bag-count">0</b><span class="visually-hidden"> items</span></a></div>
     </header>
     <main id="main-content" class="page-main">
       <section class="page-intro store-welcome">
@@ -60,7 +61,8 @@
       <section class="store-page" id="bag" aria-labelledby="bag-title" hidden><a href="#shop">Back to shop</a><h1 id="bag-title" tabindex="-1">Your bag</h1><div id="bag-body"></div></section>
       <section class="store-page" id="account" aria-labelledby="account-title" hidden>
         <div class="account-heading"><h1 id="account-title" tabindex="-1">My account</h1><a href="#shop">Continue shopping</a></div>
-        <div class="account-layout"><aside class="account-sidebar"><strong id="account-identity"></strong><nav aria-label="Account sections"><a href="#/account">Account overview</a><a href="#/account/orders">My orders</a></nav></aside><div id="account-body"></div></div>
+        <div class="account-layout"><aside class="account-sidebar"><strong id="account-identity"></strong><nav aria-label="Account sections"><a href="#/account">Account overview</a><a href="#/account/orders">My orders</a></nav>
+      </aside><div id="account-body"></div></div>
       </section>
       <section class="store-page" id="reviews" aria-labelledby="reviews-title" hidden><a href="#shop">Back to shop</a><h1 id="reviews-title" tabindex="-1">Product reviews</h1><div id="reviews-body"></div></section>
     </main>

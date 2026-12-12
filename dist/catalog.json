@@ -1,6 +1,7 @@
 [
   {
     "id": "aakriti-dana-premium-60",
+    "category": "fish-food",
     "name": "Aakriti Dana Premium 60% Protein Aquarium Fish Food",
     "zone": "Freshwater",
     "form": "High-protein pellets",
@@ -19,6 +20,7 @@
   },
   {
     "id": "B0HRVK8RVB",
+    "category": "fish-food",
     "name": "Aakriti Dana Aquarium Fish Food",
     "zone": "Freshwater",
     "form": "Mini pellets",
@@ -30,6 +32,7 @@
   },
   {
     "id": "aakriti-demo-surface-flakes",
+    "category": "fish-food",
     "name": "Surface Flakes · Sample",
     "zone": "Freshwater",
     "form": "Floating flakes",
@@ -41,6 +44,7 @@
   },
   {
     "id": "aakriti-demo-sinking-wafers",
+    "category": "fish-food",
     "name": "Sinking Wafers · Sample",
     "zone": "Freshwater",
     "form": "Sinking wafers",
