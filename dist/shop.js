@@ -461,6 +461,7 @@ detailForm.addEventListener('submit', event => {
       return;
     }
     changeQuantity(key, quantity);
+    document.dispatchEvent(new CustomEvent('aakriti:cart-add'));
     $('#detail-status').textContent = 'Added to your bag.';
     $('#detail-checkout').textContent = 'Checkout';
   }

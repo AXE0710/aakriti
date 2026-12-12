@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">
+  <rect width="700" height="500" fill="#f4f7ef"/>
+  <rect y="360" width="700" height="140" fill="#ddd8cb"/>
+  <ellipse cx="350" cy="425" rx="220" ry="28" fill="#cbc5b6"/>
+  <g fill="#52705a">
+    <ellipse cx="95" cy="365" rx="36" ry="95" transform="rotate(-28 95 365)"/>
+    <ellipse cx="135" cy="350" rx="28" ry="82" transform="rotate(-12 135 350)"/>
+    <ellipse cx="610" cy="355" rx="38" ry="105" transform="rotate(26 610 355)"/>
+  </g>
+  <g fill="none" stroke="#aebba7" stroke-width="7" stroke-linecap="round">
+    <path d="M78 430l28-130"/>
+    <path d="M622 435l-34-142"/>
+  </g>
+  <rect x="235" y="95" rx="22" width="230" height="310" fill="#c85a4d"/>
+  <rect x="252" y="112" rx="12" width="196" height="276" fill="#e9e3d4"/>
+  <rect x="235" y="95" rx="18" width="230" height="42" fill="#b94a3f"/>
+  <path d="M260 137h180v15H260z" fill="#f3eee2"/>
+  <rect x="266" y="170" rx="8" width="168" height="198" fill="#faf9f4"/>
+  <text x="350" y="215" text-anchor="middle" fill="#17363b" font-family="Georgia,serif" font-size="34">aakriti</text>
+  <path d="M302 267c34-42 76-42 96 0-24 34-69 38-96 0z" fill="#cfe4d9"/>
+  <circle cx="350" cy="267" r="22" fill="#d89a58"/>
+  <text x="350" y="344" text-anchor="middle" fill="#17363b" font-family="Arial,sans-serif" font-size="19" font-weight="700">SINKING WAFERS</text>
+</svg>

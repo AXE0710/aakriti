@@ -42,6 +42,7 @@ function homeProductCard(product) {
 async function loadHomeProducts() {
   const productsRoot = document.querySelector('#home-products');
   if (!productsRoot) return;
+  if (productsRoot.classList.contains('home-categories')) return;
   try {
     const response = await fetch('catalog.json?v=collection-3');
     if (!response.ok) throw new Error('The collection is unavailable.');
